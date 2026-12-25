@@ -1,6 +1,6 @@
 # PWM LED dimmer in eSim
 
-**23EVC31 · Mixed Signal IC Laboratory · Experiment 9**
+**23EVC31 · Mixed Signal IC Laboratory · Experiment 9** · [All 7 eSim projects and results](https://github.com/aadhivlsi-cell/Exp3_ADC/blob/main/eSim-Mixed-Signal-IC-Lab.md)
 
 A comparator converts a control voltage and a 1 kHz triangular carrier into pulses that switch an NMOS LED driver.
 
