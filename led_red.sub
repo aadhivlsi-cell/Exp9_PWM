@@ -1,0 +1,5 @@
+* Generic red LED model. Terminals A and K. Electrical model only.
+.subckt led_red anode cathode
+Dlight anode cathode RED
+.model RED D(Is=1e-18 N=2 Rs=6 Cjo=10p)
+.ends led_red

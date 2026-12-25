@@ -1,0 +1,13 @@
+* Exp9_PWM (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+xd1 net__d1_a net__d1_k led_red
+xq1 net__d1_k gate sense led_fet
+r1 vcc net__d1_a 330
+r2 pwm gate 100
+r3 sense 0 10
+r4 gate 0 100k
+xu1 ctrl tri vcc 0 pwm pwm_cmp
+v1 ctrl 0 pwl
+v2 tri 0 pwl
+v3 vcc 0 5V
+.end

@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "DimmerLib")(type "KiCad")(uri "${KIPRJMOD}/DimmerLib.kicad_sym")(options "")(descr "Experiment 9 symbols"))
+)

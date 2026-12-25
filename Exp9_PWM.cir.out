@@ -1,0 +1,27 @@
+* exp9_pwm (esim netlist via kicad-cli kicadxml)
+.include led_red.sub
+.include pwm_cmp.sub
+.include led_fet.sub
+xd1 net__d1_a net__d1_k led_red
+xq1 net__d1_k gate sense led_fet
+r1 vcc net__d1_a 330
+r2 pwm gate 100
+r3 sense 0 10
+r4 gate 0 100k
+xu1 ctrl tri vcc 0 pwm pwm_cmp
+v1 ctrl 0 pwl(0 0.5 999u 0.5 1m 1.5 1999u 1.5 2m 2.5 2999u 2.5 3m 3.5 3999u 3.5 4m 4.5 5m 4.5)
+v2 tri 0 pwl(0 5 0.5m 0 1m 5 1.5m 0 2m 5 2.5m 0 3m 5 3.5m 0 4m 5 4.5m 0 5m 5)
+v3 vcc 0 5v
+.save v(ctrl) v(tri) v(pwm) v(sense) i(v3)
+.option method=gear reltol=1e-5
+.tran 1e-06 5e-03 0e-00 1e-06
+.control
+set width=1000
+set numdgt=9
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

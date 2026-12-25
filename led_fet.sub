@@ -1,0 +1,5 @@
+* Three-terminal enhancement NMOS, generic Level 1 model.
+.subckt led_fet d g s
+Msw d g s s NFET L=2u W=3000u
+.model NFET NMOS(Level=1 Vto=1.2 Kp=100u Lambda=0.005)
+.ends led_fet

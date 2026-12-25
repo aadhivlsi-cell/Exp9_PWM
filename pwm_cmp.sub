@@ -1,0 +1,7 @@
+* Teaching model for a 5 V push-pull comparator. Inputs IN+, IN-, VDD, GND, OUT.
+* The smooth 5 mV transition scale aids transient convergence.
+.subckt pwm_cmp ip im vdd ref out
+Bdrive drv ref V=0.5*V(vdd,ref)*(1+tanh(V(ip,im)/0.005))
+Rout drv out 25
+Cout out ref 50p
+.ends pwm_cmp
